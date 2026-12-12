@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>D·Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+        }
+        :root {
+            --bg: #f5faff;
+            --primary: #73a8d8;
+            --primary-dark: #548bb8;
+            --text: #2c3e50;
+            --muted: #64748b;
+            --card: #ffffff;
+            --shadow: 0 10px 30px rgba(115, 168, 216, 0.16);
+            --radius: 16px;
+        }
+        [data-dark="true"] {
+            --bg: #121a2c;
+            --primary: #5a8fc9;
+            --primary-dark: #73a8d8;
+            --text: #e8f0ff;
+            --muted: #a4b8d8;
+            --card: #1b2842;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 32px 16px;
+            transition: background 0.35s ease, color 0.35s ease;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .page {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .home-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 48px;
+        }
+        .header-placeholder {
+            width: 44px;
+        }
+        .home-header h1 {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            color: var(--primary-dark);
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            text-align: center;
+        }
+        .settings-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: var(--card);
+            color: var(--primary-dark);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+        .settings-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+        .settings-btn:hover {
+            transform: rotate(30deg);
+            background: #edf6ff;
+        }
+        [data-dark="true"] .settings-btn:hover {
+            background: #253758;
+        }
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+        }
+        .category-btn {
+            background: var(--card);
+            border: none;
+            padding: 20px 14px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            color: var(--primary-dark);
+            font-size: 1.05rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .category-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 35px rgba(115, 168, 216, 0.24);
+            background: #edf6ff;
+        }
+        [data-dark="true"] .category-btn:hover {
+            background: #253758;
+        }
+        .sub-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .back-btn {
+            background: var(--card);
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            box-shadow: var(--shadow);
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .back-btn:hover {
+            background: #edf6ff;
+        }
+        [data-dark="true"] .back-btn:hover {
+            background: #253758;
+        }
+        .sub-header h2 {
+            color: var(--primary-dark);
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+        }
+        .link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .link-item {
+            background: var(--card);
+            padding: 18px 22px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .link-item:hover {
+            transform: translateX(4px);
+            box-shadow: 0 14px 32px rgba(115, 168, 216, 0.22);
+        }
+        .link-name {
+            font-weight: 500;
+            color: var(--text);
+            display: block;
+            margin-bottom: 6px;
+        }
+        .url-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .link-url {
+            font-size: 0.85rem;
+            color: var(--muted);
+            word-break: break-all;
+        }
+        .copy-btn {
+            border: none;
+            background: transparent;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 2px 4px;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+        .copy-btn:hover {
+            background: #e8f3ff;
+            color: var(--primary-dark);
+        }
+        [data-dark="true"] .copy-btn:hover {
+            background: #253758;
+        }
+        .copy-btn.copied {
+            color: #48b880;
+        }
+        #topBtn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 25px rgba(115, 168, 216, 0.35);
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            font-size: 1.1rem;
+        }
+        #topBtn.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #topBtn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+        .settings-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 999;
+        }
+        .settings-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .settings-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(320px, 85vw);
+            height: 100%;
+            background: var(--card);
+            padding: 32px 24px;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        .settings-overlay.active .settings-panel {
+            transform: translateX(0);
+        }
+        .settings-panel h3 {
+            color: var(--primary-dark);
+            margin-bottom: 28px;
+            font-size: 1.35rem;
+        }
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(115,168,216,0.18);
+        }
+        .setting-row span {
+            color: var(--text);
+        }
+        .toggle {
+            width: 48px;
+            height: 26px;
+            border-radius: 999px;
+            background: #c9d8e8;
+            position: relative;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            top: 3px;
+            left: 3px;
+            transition: 0.25s;
+        }
+        .toggle.on {
+            background: var(--primary);
+        }
+        .toggle.on::after {
+            left: 25px;
+        }
+        .disclaimer {
+            margin-top: 40px;
+            color: var(--muted);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+        /* 复制用隐藏文本框，不 display:none */
+        #copyHelper {
+            position: fixed;
+            left: -9999px;
+            top: 10px;
+            width: 200px;
+            height: 40px;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+    <textarea id="copyHelper" readonly></textarea>
+    <div class="container">
+        <div class="page active" id="home">
+            <div class="home-header">
+                <div class="header-placeholder"></div>
+                <h1>D·Website</h1>
+                <button class="settings-btn" id="openSettings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="category-grid">
+                <button class="category-btn" onclick="openPage('pjsk')">世界计划</button>
+                <button class="category-btn" onclick="openPage('mc')">MC工具</button>
+                <button class="category-btn" onclick="openPage('vocal')">术力口</button>
+                <button class="category-btn" onclick="openPage('vocalproj')">术力口工程</button>
+                <button class="category-btn" onclick="openPage('other')">其他工具</button>
+            </div>
+        </div>
+        <div class="page" id="pjsk">
+            <div class="sub-header">
+                <button class="back-btn" onclick="openPage('home')">←</button>
+                <h2>世界计划</h2>
+            </div>
+            <div class="link-list">
+                <div class="link-item" data-url="http://st.3kn.jp/">
+                    <span class="link-name">pjsk表情包制作工具1</span>
+                    <div class="url-row">
+                        <span class="link-url">http://st.3kn.jp/</span>
+                        <button class="copy-btn" data-link="http://st.3kn.jp/">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://st.nightcord.de5.net/">
+                    <span class="link-name">pjsk表情包制作工具2</span>
+                    <div class="url-row">
+                        <span class="link-url">https://st.nightcord.de5.net/</span>
+                        <button class="copy-btn" data-link="https://st.nightcord.de5.net/">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://pjskstickermaker.com/zh">
+                    <span class="link-name">pjsk表情包制作工具3</span>
+                    <div class="url-row">
+                        <span class="link-url">pjskstickermaker.com/zh</span>
+                        <button class="copy-btn" data-link="https://pjskstickermaker.com/zh">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://8823.resona.cn/costume-preview">
+                    <span class="link-name">pjsk角色3d换装</span>
+                    <div class="url-row">
+                        <span class="link-url">https://8823.resona.cn/costume-preview</span>
+                        <button class="copy-btn" data-link="https://8823.resona.cn/costume-preview">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://sekai-stories.pages.dev">
+                    <span class="link-name">pjsk剧情制作器</span>
+                    <div class="url-row">
+                        <span class="link-url">https://sekai-stories.pages.dev</span>
+                        <button class="copy-btn" data-link="https://sekai-stories.pages.dev">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://pjsk-zh.mid.red/">
+                    <span class="link-name">pjsk冲榜车队</span>
+                    <div class="url-row">
+                        <span class="link-url">https://pjsk-zh.mid.red/</span>
+                        <button class="copy-btn" data-link="https://pjsk-zh.mid.red/">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://pjsk.moe/zh-cn/">
+                    <span class="link-name">moesekai资料库</span>
+                    <div class="url-row">
+                        <span class="link-url">https://pjsk.moe/zh-cn/</span>
+                        <button class="copy-btn" data-link="https://pjsk.moe/zh-cn/">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://viewer.unipjsk.com/">
+                    <span class="link-name">unipjsk资料库</span>
+                    <div class="url-row">
+                        <span class="link-url">https://viewer.unipjsk.com/</span>
+                        <button class="copy-btn" data-link="https://viewer.unipjsk.com/">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://hoshitsukiyo.com/tool/game-character-sort/enstars/">
+                    <span class="link-name">pjsk角色好感排名测试</span>
+                    <div class="url-row">
+                        <span class="link-url">https://hoshitsukiyo.com/tool/game-character-sort/enstars/</span>
+                        <button class="copy-btn" data-link="https://hoshitsukiyo.com/tool/game-character-sort/enstars/">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://chartview.unipjsk.com/musics">
+                    <span class="link-name">pjsk打歌模拟器</span>
+                    <div class="url-row">
+                        <span class="link-url">https://chartview.unipjsk.com/musics</span>
+                        <button class="copy-btn" data-link="https://chartview.unipjsk.com/musics">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://eeeeto.github.io/pjsk-pet/">
+                    <span class="link-name">pjsk宠物模拟器</span>
+                    <div class="url-row">
+                        <span class="link-url">eeeeto.github.io/pjsk-pet/</span>
+                        <button class="copy-btn" data-link="eeeeto.github.io/pjsk-pet/">⎘</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page" id="mc">
+            <div class="sub-header">
+                <button class="back-btn" onclick="openPage('home')">←</button>
+                <h2>MC工具</h2>
+            </div>
+            <div class="link-list">
+                <div class="link-item" data-url="https://mcskincreator.app/studio">
+                    <span class="link-name">mc动作分块</span>
+                    <div class="url-row">
+                        <span class="link-url">https://mcskincreator.app/studio</span>
+                        <button class="copy-btn" data-link="https://mcskincreator.app/studio">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://mcskins.top/avatar-maker">
+                    <span class="link-name">mc渲染图</span>
+                    <div class="url-row">
+                        <span class="link-url">https://mcskins.top/avatar-maker</span>
+                        <button class="copy-btn" data-link="https://mcskins.top/avatar-maker">⎘</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page" id="vocal">
+            <div class="sub-header">
+                <button class="back-btn" onclick="openPage('home')">←</button>
+                <h2>术力口</h2>
+            </div>
+            <div class="link-list">
+                <div class="link-item" data-url="https://liteui.dcde.club">
+                    <span class="link-name">周榜素材下载器</span>
+                    <div class="url-row">
+                        <span class="link-url">liteui.dcde.club</span>
+                        <button class="copy-btn" data-link="liteui.dcde.club">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://sdercolin.github.io/utaformatix3/">
+                    <span class="link-name">工程转换器</span>
+                    <div class="url-row">
+                        <span class="link-url">https://sdercolin.github.io/utaformatix3/</span>
+                        <button class="copy-btn" data-link="https://sdercolin.github.io/utaformatix3/">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://vocabirth.melodynade.com">
+                    <span class="link-name">查生日当天术曲</span>
+                    <div class="url-row">
+                        <span class="link-url">vocabirth.melodynade.com</span>
+                        <button class="copy-btn" data-link="vocabirth.melodynade.com">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://pan.vocaloid.world">
+                    <span class="link-name">瑟狐下载站</span>
+                    <div class="url-row">
+                        <span class="link-url">pan.vocaloid.world</span>
+                        <button class="copy-btn" data-link="pan.vocaloid.world">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://voca.wiki">
+                    <span class="link-name">术力口wiki</span>
+                    <div class="url-row">
+                        <span class="link-url">voca.wiki</span>
+                        <button class="copy-btn" data-link="voca.wiki">⎘</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page" id="vocalproj">
+            <div class="sub-header">
+                <button class="back-btn" onclick="openPage('home')">←</button>
+                <h2>术力口工程</h2>
+            </div>
+            <div class="link-list">
+                <div class="link-item" data-url="https://vsqx.top">
+                    <span class="link-name">vsqx工程站</span>
+                    <div class="url-row">
+                        <span class="link-url">vsqx.top</span>
+                        <button class="copy-btn" data-link="vsqx.top">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://sgr.yuaz.club/vsqx">
+                    <span class="link-name">yuaz工程站</span>
+                    <div class="url-row">
+                        <span class="link-url">https://sgr.yuaz.club/vsqx</span>
+                        <button class="copy-btn" data-link="https://sgr.yuaz.club/vsqx">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://vocalfiles.top/?nocache=1">
+                    <span class="link-name">vocalfiles工程站</span>
+                    <div class="url-row">
+                        <span class="link-url">https://vocalfiles.top/?nocache=1</span>
+                        <button class="copy-btn" data-link="https://vocalfiles.top/?nocache=1">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://vocaloader.app/">
+                    <span class="link-name">vocaloader工程站</span>
+                    <div class="url-row">
+                        <span class="link-url">https://vocaloader.app/</span>
+                        <button class="copy-btn" data-link="https://vocaloader.app/">⎘</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page" id="other">
+            <div class="sub-header">
+                <button class="back-btn" onclick="openPage('home')">←</button>
+                <h2>其他工具</h2>
+            </div>
+            <div class="link-list">
+                <div class="link-item" data-url="https://lougame.netlify.app/">
+                    <span class="link-name">仿剧情网页</span>
+                    <div class="url-row">
+                        <span class="link-url">https://lougame.netlify.app/</span>
+                        <button class="copy-btn" data-link="https://lougame.netlify.app/">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://ebilibili.com/download">
+                    <span class="link-name">bilibili视频下载</span>
+                    <div class="url-row">
+                        <span class="link-url">ebilibili.com/download</span>
+                        <button class="copy-btn" data-link="ebilibili.com/download">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://m.fonts.net.cn/">
+                    <span class="link-name">字体天下</span>
+                    <div class="url-row">
+                        <span class="link-url">https://m.fonts.net.cn/</span>
+                        <button class="copy-btn" data-link="https://m.fonts.net.cn/">⎘</button>
+                    </div>
+                </div>
+                <!-- 新增：拼图游戏 -->
+                <div class="link-item" data-url="https://aaffffffffff123-lang.github.io/block-puzzle/">
+                    <span class="link-name">拼图游戏</span>
+                    <div class="url-row">
+                        <span class="link-url">https://aaffffffffff123-lang.github.io/block-puzzle/</span>
+                        <button class="copy-btn" data-link="https://aaffffffffff123-lang.github.io/block-puzzle/">⎘</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button id="topBtn">↑</button>
+        <div class="settings-overlay" id="settingsOverlay">
+            <div class="settings-panel">
+                <h3>设置</h3>
+                <div class="setting-row">
+                    <span>深夜模式</span>
+                    <div class="toggle" id="darkToggle"></div>
+                </div>
+                <div class="setting-row">
+                    <span>背景音乐</span>
+                    <div class="toggle" id="musicToggle"></div>
+                </div>
+                <div class="disclaimer">
+                    网站制作：Dyedawn<br>
+                    本网站里的网页并非本人制作。纯为分享，无任何商业用途。谢谢支持，整理不易。
+                </div>
+            </div>
+        </div>
+        <audio id="bgm" src="webmusic1.mp3" loop>
+    </div>
+    <script>
+        const audio = document.getElementById('bgm');
+        const copyHelper = document.getElementById('copyHelper');
+        let musicOn = false;
+        audio.onpause = function() {
+            if (musicOn) {
+                musicOn = false;
+                musicToggle.classList.remove('on');
+                alert("音乐被中断，请重新开启背景音乐");
+            }
+        }
+        function openPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        document.querySelectorAll('.link-item').forEach(item => {
+            item.addEventListener('click', (e) => {
+                if (e.target.classList.contains('copy-btn')) return;
+                const url = item.dataset.url;
+                window.open(url, '_blank');
+            })
+        })
+        async function copyText(text, btn) {
+            let ok = false;
+            try {
+                await navigator.clipboard.writeText(text);
+                ok = true;
+            } catch (e) {
+                // 降级方案：不用 display:none
+                copyHelper.value = text;
+                copyHelper.focus();
+                copyHelper.select();
+                ok = document.execCommand('copy');
+            }
+            if (ok) {
+                btn.classList.add('copied');
+                setTimeout(() => btn.classList.remove('copied'), 900);
+                alert('✅ 已复制到剪贴板，输入法剪贴板里一般可以看到');
+            } else {
+                // 兜底：选中文字，用户手动长按复制
+                copyHelper.value = text;
+                copyHelper.focus();
+                copyHelper.select();
+                alert('❌ 自动复制失败，请长按选中文字手动复制：\n' + text);
+            }
+        }
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const url = btn.dataset.link;
+                copyText(url, btn);
+            })
+        })
+        const topBtn = document.getElementById('topBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 220) topBtn.classList.add('show');
+            else topBtn.classList.remove('show');
+        })
+        topBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        })
+        const overlay = document.getElementById('settingsOverlay');
+        const openSettingsBtn = document.getElementById('openSettings');
+        openSettingsBtn.onclick = () => overlay.classList.add('active');
+        overlay.onclick = (e) => {
+            if (e.target === overlay) overlay.classList.remove('active');
+        }
+        const darkToggle = document.getElementById('darkToggle');
+        function applyDark(state) {
+            document.body.dataset.dark = state;
+            darkToggle.classList.toggle('on', state);
+            localStorage.setItem('darkMode', state);
+        }
+        const savedDark = localStorage.getItem('darkMode');
+        applyDark(savedDark === 'true');
+        darkToggle.onclick = () => applyDark(!(document.body.dataset.dark === 'true'));
+        const musicToggle = document.getElementById('musicToggle');
+        function applyMusic(state) {
+            musicOn = state;
+            musicToggle.classList.toggle('on', state);
+            if (state) {
+                audio.play().catch(()=>{});
+            } else {
+                audio.pause();
+            }
+        }
+        applyMusic(false);
+        musicToggle.onclick = () => applyMusic(!musicOn);
+    </script>
+</body>
+</html>
