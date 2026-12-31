@@ -61,12 +61,10 @@
         .header-placeholder {
             width: 44px;
         }
-        .home-header h1 {
-            font-size: clamp(2.2rem, 6vw, 4rem);
-            color: var(--primary-dark);
-            letter-spacing: 0.08em;
-            font-weight: 600;
-            text-align: center;
+        .home-header img {
+            height: 4.5rem;
+            max-height: 90px;
+            vertical-align: middle;
         }
         .settings-btn {
             width: 44px;
@@ -301,7 +299,6 @@
             font-size: 0.88rem;
             line-height: 1.7;
         }
-        /* 复制用隐藏文本框，不 display:none */
         #copyHelper {
             position: fixed;
             left: -9999px;
@@ -318,7 +315,7 @@
         <div class="page active" id="home">
             <div class="home-header">
                 <div class="header-placeholder"></div>
-                <h1>D·Website</h1>
+                <img src="dweb.png" alt="D·Website">
                 <button class="settings-btn" id="openSettings">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="3" />
@@ -331,9 +328,11 @@
                 <button class="category-btn" onclick="openPage('mc')">MC工具</button>
                 <button class="category-btn" onclick="openPage('vocal')">术力口</button>
                 <button class="category-btn" onclick="openPage('vocalproj')">术力口工程</button>
+                <button class="category-btn" onclick="openPage('kpop')">KPOP</button>
                 <button class="category-btn" onclick="openPage('other')">其他工具</button>
             </div>
         </div>
+
         <div class="page" id="pjsk">
             <div class="sub-header">
                 <button class="back-btn" onclick="openPage('home')">←</button>
@@ -417,8 +416,44 @@
                         <button class="copy-btn" data-link="eeeeto.github.io/pjsk-pet/">⎘</button>
                     </div>
                 </div>
+                <div class="link-item" data-url="https://pjskgenerator.bond/">
+                    <span class="link-name">双人羁绊牌</span>
+                    <div class="url-row">
+                        <span class="link-url">https://pjskgenerator.bond/</span>
+                        <button class="copy-btn" data-link="https://pjskgenerator.bond/">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://sekai.best/chibi">
+                    <span class="link-name">地图小人表情包</span>
+                    <div class="url-row">
+                        <span class="link-url">https://sekai.best/chibi</span>
+                        <button class="copy-btn" data-link="https://sekai.best/chibi">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://pjsekai.sega.jp/ayakashi-yokotyo/index.html">
+                    <span class="link-name">夏日祭小游戏</span>
+                    <div class="url-row">
+                        <span class="link-url">https://pjsekai.sega.jp/ayakashi-yokotyo/index.html</span>
+                        <button class="copy-btn" data-link="https://pjsekai.sega.jp/ayakashi-yokotyo/index.html">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://pjsk.cleista.cc/mosaic">
+                    <span class="link-name">卡面拼图</span>
+                    <div class="url-row">
+                        <span class="link-url">pjsk.cleista.cc/mosaic</span>
+                        <button class="copy-btn" data-link="https://pjsk.cleista.cc/mosaic">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://pay.nvsgames.cn/payment/5236/topup?role">
+                    <span class="link-name">国服官网充值</span>
+                    <div class="url-row">
+                        <span class="link-url">https://pay.nvsgames.cn/payment/5236/topup?role</span>
+                        <button class="copy-btn" data-link="https://pay.nvsgames.cn/payment/5236/topup?role">⎘</button>
+                    </div>
+                </div>
             </div>
         </div>
+
         <div class="page" id="mc">
             <div class="sub-header">
                 <button class="back-btn" onclick="openPage('home')">←</button>
@@ -441,6 +476,7 @@
                 </div>
             </div>
         </div>
+
         <div class="page" id="vocal">
             <div class="sub-header">
                 <button class="back-btn" onclick="openPage('home')">←</button>
@@ -484,6 +520,7 @@
                 </div>
             </div>
         </div>
+
         <div class="page" id="vocalproj">
             <div class="sub-header">
                 <button class="back-btn" onclick="openPage('home')">←</button>
@@ -520,6 +557,23 @@
                 </div>
             </div>
         </div>
+
+        <div class="page" id="kpop">
+            <div class="sub-header">
+                <button class="back-btn" onclick="openPage('home')">←</button>
+                <h2>KPOP</h2>
+            </div>
+            <div class="link-list">
+                <div class="link-item" data-url="https://kpop-tierlist.github.io/?g=riize">
+                    <span class="link-name">Kpop歌曲排行榜</span>
+                    <div class="url-row">
+                        <span class="link-url">https://kpop-tierlist.github.io/?g=riize</span>
+                        <button class="copy-btn" data-link="https://kpop-tierlist.github.io/?g=riize">⎘</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="page" id="other">
             <div class="sub-header">
                 <button class="back-btn" onclick="openPage('home')">←</button>
@@ -537,7 +591,7 @@
                     <span class="link-name">bilibili视频下载</span>
                     <div class="url-row">
                         <span class="link-url">ebilibili.com/download</span>
-                        <button class="copy-btn" data-link="ebilibili.com/download">⎘</button>
+                        <button class="copy-btn" data-link="https://ebilibili.com/download">⎘</button>
                     </div>
                 </div>
                 <div class="link-item" data-url="https://m.fonts.net.cn/">
@@ -547,7 +601,6 @@
                         <button class="copy-btn" data-link="https://m.fonts.net.cn/">⎘</button>
                     </div>
                 </div>
-                <!-- 新增：拼图游戏 -->
                 <div class="link-item" data-url="https://aaffffffffff123-lang.github.io/block-puzzle/">
                     <span class="link-name">拼图游戏</span>
                     <div class="url-row">
@@ -555,8 +608,30 @@
                         <button class="copy-btn" data-link="https://aaffffffffff123-lang.github.io/block-puzzle/">⎘</button>
                     </div>
                 </div>
+                <div class="link-item" data-url="https://taipei-main-station.pages.dev">
+                    <span class="link-name">台北车站</span>
+                    <div class="url-row">
+                        <span class="link-url">taipei-main-station.pages.dev</span>
+                        <button class="copy-btn" data-link="https://taipei-main-station.pages.dev">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://ooak-records.com">
+                    <span class="link-name">雪地写字</span>
+                    <div class="url-row">
+                        <span class="link-url">ooak-records.com</span>
+                        <button class="copy-btn" data-link="https://ooak-records.com">⎘</button>
+                    </div>
+                </div>
+                <div class="link-item" data-url="https://aaffffffffff123-lang.github.io/self-cultivation/">
+                    <span class="link-name">养一个自己</span>
+                    <div class="url-row">
+                        <span class="link-url">https://aaffffffffff123-lang.github.io/self-cultivation/</span>
+                        <button class="copy-btn" data-link="https://aaffffffffff123-lang.github.io/self-cultivation/">⎘</button>
+                    </div>
+                </div>
             </div>
         </div>
+
         <button id="topBtn">↑</button>
         <div class="settings-overlay" id="settingsOverlay">
             <div class="settings-panel">
@@ -601,28 +676,17 @@
             })
         })
         async function copyText(text, btn) {
-            let ok = false;
             try {
                 await navigator.clipboard.writeText(text);
-                ok = true;
-            } catch (e) {
-                // 降级方案：不用 display:none
-                copyHelper.value = text;
-                copyHelper.focus();
-                copyHelper.select();
-                ok = document.execCommand('copy');
-            }
-            if (ok) {
                 btn.classList.add('copied');
-                setTimeout(() => btn.classList.remove('copied'), 900);
-                alert('✅ 已复制到剪贴板，输入法剪贴板里一般可以看到');
-            } else {
-                // 兜底：选中文字，用户手动长按复制
+            } catch (e) {
                 copyHelper.value = text;
                 copyHelper.focus();
                 copyHelper.select();
-                alert('❌ 自动复制失败，请长按选中文字手动复制：\n' + text);
+                document.execCommand('copy');
+                btn.classList.add('copied');
             }
+            setTimeout(() => btn.classList.remove('copied'), 900);
         }
         document.querySelectorAll('.copy-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
